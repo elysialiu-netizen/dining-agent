@@ -1,0 +1,19 @@
+{
+  "scene_type": "cafe_checkin",
+  "platform": "xiaohongshu",
+  "city": "Shanghai",
+  "place_name": "Anfu Road Cafe",
+  "theme": "周末松弛感探店",
+  "style_preferences": ["自然", "韩系", "暖调"],
+  "weather": "多云",
+  "time_of_day": "下午 4 点",
+  "show_face_preference": "show_face",
+  "has_helper": true,
+  "goal": "save_and_like",
+  "photo_count": 9,
+  "issues": ["background_clutter", "awkward_pose"],
+  "current_shot": "封面图",
+  "crowd_level": "medium",
+  "material_notes": "封面想更干净一些",
+  "prefer_grid": false
+}

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: dining-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 -m dining_agent.server --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: AMAP_WEB_KEY
+        sync: false

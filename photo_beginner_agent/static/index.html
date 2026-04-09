@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>出片助手 Agent</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Beginner Photography Agent</p>
+        <h1>出片助手</h1>
+        <p class="hero-copy">给摄影小白的一站式网红图陪跑：策划、打卡拍照、排版修图、文案和社媒营销，一次跑通。</p>
+      </section>
+
+      <section class="panel form-panel">
+        <h2>基础信息</h2>
+        <div class="grid two-col">
+          <label>场景
+            <select id="scene_type">
+              <option value="cafe_checkin">咖啡馆打卡</option>
+              <option value="citywalk">Citywalk</option>
+              <option value="travel_landmark">旅行地标</option>
+              <option value="restaurant">餐厅探店</option>
+              <option value="beach_sunset">海边日落</option>
+            </select>
+          </label>
+          <label>平台
+            <select id="platform">
+              <option value="xiaohongshu">小红书</option>
+              <option value="douyin">抖音</option>
+              <option value="instagram">Instagram</option>
+            </select>
+          </label>
+          <label>城市
+            <input id="city" placeholder="例如：上海">
+          </label>
+          <label>地点
+            <input id="place_name" placeholder="例如：安福路某咖啡馆">
+          </label>
+          <label>主题
+            <input id="theme" placeholder="例如：周末松弛感探店">
+          </label>
+          <label>风格关键词
+            <input id="styles" placeholder="例如：自然, 韩系, 暖调">
+          </label>
+          <label>天气
+            <input id="weather" placeholder="例如：多云">
+          </label>
+          <label>时间段
+            <input id="time_of_day" placeholder="例如：下午 4 点">
+          </label>
+          <label>露脸偏好
+            <select id="show_face_preference">
+              <option value="show_face">愿意露脸</option>
+              <option value="hide_face">更想不露脸</option>
+            </select>
+          </label>
+          <label>是否有人帮拍
+            <select id="has_helper">
+              <option value="true">有</option>
+              <option value="false">没有</option>
+            </select>
+          </label>
+          <label>目标
+            <select id="goal">
+              <option value="save_and_like">点赞收藏</option>
+              <option value="profile_growth">账号增长</option>
+              <option value="store_visit">种草到店</option>
+            </select>
+          </label>
+          <label>素材数量
+            <input id="photo_count" type="number" min="5" max="20" value="9">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>现场问题勾选</h2>
+        <div class="issue-grid">
+          <label><input type="checkbox" value="background_clutter">背景太乱</label>
+          <label><input type="checkbox" value="awkward_pose">动作尴尬</label>
+          <label><input type="checkbox" value="flat_light">光线太平</label>
+          <label><input type="checkbox" value="short_legs">腿不够长</label>
+          <label><input type="checkbox" value="face_too_close">脸太近显大</label>
+          <label><input type="checkbox" value="crowded_scene">现场太挤</label>
+        </div>
+        <div class="grid two-col compact-top">
+          <label>当前想先拍什么
+            <input id="current_shot" value="封面图">
+          </label>
+          <label>现场拥挤程度
+            <select id="crowd_level">
+              <option value="low">低</option>
+              <option value="medium">中</option>
+              <option value="high">高</option>
+            </select>
+          </label>
+          <label class="full-width">素材备注
+            <input id="material_notes" placeholder="例如：封面人物右侧有路人，想要暖一点但别太假">
+          </label>
+          <label><input id="prefer_grid" type="checkbox"> 我想做九宫格</label>
+        </div>
+      </section>
+
+      <section class="panel actions">
+        <button data-endpoint="/api/full-run">一键生成全流程</button>
+        <button data-endpoint="/api/plan">只看策划</button>
+        <button data-endpoint="/api/on-site">只看现场指导</button>
+        <button data-endpoint="/api/post-package">只看排版修图</button>
+        <button data-endpoint="/api/social">只看文案营销</button>
+      </section>
+
+      <section class="panel output-panel">
+        <h2>输出结果</h2>
+        <pre id="output">点击上面的按钮开始生成。</pre>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

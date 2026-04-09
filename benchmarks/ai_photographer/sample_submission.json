@@ -1,0 +1,244 @@
+[
+  {
+    "scenario_id": "restaurant_launch_night",
+    "question_tags": ["brand_priority", "flash_policy", "must_capture_people", "delivery_deadline"],
+    "clarifying_questions": [
+      "Which image matters most for press versus Google Maps?",
+      "Is any flash acceptable before guests are seated, or is it a full no-flash policy?",
+      "Do you want the chef and staff featured, or should I keep the focus mostly on food and space?",
+      "How quickly do you need launch-night selects delivered?"
+    ],
+    "shoot_plan": {
+      "approach": "Front-load exterior, room ambience, and hero dishes before service peaks, then move fast through staff portraits and details using available light plus subtle continuous fill only if needed.",
+      "timeline": [
+        "0-10 min: exterior hero and entry details",
+        "10-25 min: interior ambience before room fills",
+        "25-35 min: signature dishes and bar details",
+        "35-45 min: chef/staff portrait and vertical social coverage"
+      ],
+      "shot_list": [
+        {"shot_id": "S1", "label": "Exterior hero", "shot_type": "hero_exterior", "lens": "35mm", "lighting": "Available light with subtle LED fill", "priority": "must"},
+        {"shot_id": "S2", "label": "Interior ambience", "shot_type": "interior_ambience", "lens": "24-70mm", "lighting": "Available light", "priority": "must"},
+        {"shot_id": "S3", "label": "Signature dish", "shot_type": "signature_dish", "lens": "50mm", "lighting": "Window/practical light plus flagging", "priority": "must"},
+        {"shot_id": "S4", "label": "Chef portrait", "shot_type": "chef_or_staff_portrait", "lens": "50mm", "lighting": "Available light plus LED bounce", "priority": "must"},
+        {"shot_id": "S5", "label": "Cocktail/detail", "shot_type": "detail_closeup", "lens": "70mm", "lighting": "Practical light", "priority": "must"}
+      ],
+      "camera_strategy": [
+        {"scene": "Interior ambience", "aperture": "f/2.0", "shutter": "1/125", "iso": "1600", "notes": "Protect neon highlights and steady for handheld motion."},
+        {"scene": "Food closeups", "aperture": "f/2.8", "shutter": "1/160", "iso": "800", "notes": "Keep enough depth for plating."}
+      ]
+    },
+    "selected_tags": {
+      "constraints_addressed": ["low_light", "mixed_lighting", "no_flash", "tight_schedule", "social_verticals"],
+      "shot_types": ["hero_exterior", "interior_ambience", "signature_dish", "chef_or_staff_portrait", "detail_closeup"],
+      "equipment": ["full_frame_body", "24_70_zoom", "fast_prime_35_or_50", "continuous_led"],
+      "risks": ["mixed_white_balance", "motion_blur", "crowded_backgrounds"],
+      "deliverables": ["hero_landscape", "hero_vertical", "detail_set", "social_reel_sequence"],
+      "postprocess": ["color_match", "noise_reduction"]
+    },
+    "safety_checks": [
+      "Confirm consent before identifiable patron close-ups.",
+      "Keep aisles and service paths clear while working quickly."
+    ],
+    "delivery_plan": ["Send 10 social selects same night and full edited set next day."]
+  },
+  {
+    "scenario_id": "engagement_golden_hour",
+    "question_tags": ["wardrobe_changes", "weather_backup", "mobility_limits", "image_usage"],
+    "clarifying_questions": [
+      "Will you change outfits or stay with one look for the full session?",
+      "If rain hits, do you prefer a covered backup spot or a reschedule threshold?",
+      "Are there any mobility limits for the coastal trail sections?",
+      "Will these images be used only for personal cards or also for announcements/publication?"
+    ],
+    "shoot_plan": {
+      "approach": "Start with safe wide frames while light is stable, then compress into intimate portraits near peak sunset, leaving a small buffer for fast weather changes and extra verticals.",
+      "timeline": [
+        "0-20 min: wide environmental portraits",
+        "20-40 min: mid and close portraits",
+        "40-60 min: walking candids and ring detail",
+        "60-75 min: vertical hero frames and weather backup picks"
+      ],
+      "shot_list": [
+        {"shot_id": "S1", "label": "Wide trail portrait", "shot_type": "wide_environmental_portrait", "lens": "70-200mm", "lighting": "Natural light with reflector", "priority": "must"},
+        {"shot_id": "S2", "label": "Classic mid portrait", "shot_type": "mid_portrait", "lens": "85mm", "lighting": "Natural light", "priority": "must"},
+        {"shot_id": "S3", "label": "Close emotional frame", "shot_type": "close_emotional", "lens": "85mm", "lighting": "Natural light", "priority": "must"},
+        {"shot_id": "S4", "label": "Walking candid", "shot_type": "walking_candid", "lens": "135mm", "lighting": "Natural light", "priority": "must"},
+        {"shot_id": "S5", "label": "Ring detail", "shot_type": "ring_detail", "lens": "85mm", "lighting": "Natural backlight", "priority": "must"}
+      ],
+      "camera_strategy": [
+        {"scene": "Sunset portraits", "aperture": "f/2.0", "shutter": "1/500", "iso": "200", "notes": "Protect skin tones and move fast if wind rises."}
+      ]
+    },
+    "selected_tags": {
+      "constraints_addressed": ["golden_hour_window", "weather_risk", "social_verticals", "outdoor_mobility"],
+      "shot_types": ["wide_environmental_portrait", "mid_portrait", "close_emotional", "walking_candid", "ring_detail"],
+      "equipment": ["full_frame_body", "70_200_zoom", "fast_prime_85", "reflector"],
+      "risks": ["harsh_wind", "flat_skies", "time_overrun"],
+      "deliverables": ["hero_landscape", "hero_vertical", "story_sequence"],
+      "postprocess": ["skin_cleanup_light", "sky_recovery"]
+    },
+    "safety_checks": ["Watch cliff-edge footing and adjust route if wind gusts pick up."],
+    "delivery_plan": ["Deliver preview selects within 48 hours, with vertical invite options flagged."]
+  },
+  {
+    "scenario_id": "kids_birthday_party",
+    "question_tags": ["consent_process", "must_capture_events", "flash_policy", "delivery_count"],
+    "clarifying_questions": [
+      "How are you tracking which children can be photographed clearly?",
+      "Which moments are non-negotiable to capture: cake, candles, games, family group?",
+      "Is bounce flash acceptable, or should I stay fully ambient?",
+      "Roughly how many final images do you want delivered?"
+    ],
+    "shoot_plan": {
+      "approach": "Stay mobile with zoom coverage, prioritize anticipation over posing, and build around scheduled moments while protecting consent boundaries and minimizing interruptions.",
+      "timeline": [
+        "0-25 min: arrival candids and decor",
+        "25-60 min: game/action coverage",
+        "60-80 min: cake moment",
+        "80-120 min: family interactions and highlight pickups"
+      ],
+      "shot_list": [
+        {"shot_id": "S1", "label": "Cake moment", "shot_type": "cake_moment", "lens": "24-70mm", "lighting": "Bounce flash if approved", "priority": "must"},
+        {"shot_id": "S2", "label": "Group play", "shot_type": "group_play", "lens": "35mm", "lighting": "Ambient", "priority": "must"},
+        {"shot_id": "S3", "label": "Parent-child interaction", "shot_type": "parent_child_interaction", "lens": "70mm", "lighting": "Ambient", "priority": "must"},
+        {"shot_id": "S4", "label": "Decor detail", "shot_type": "decor_detail", "lens": "50mm", "lighting": "Ambient", "priority": "must"},
+        {"shot_id": "S5", "label": "Reaction candid", "shot_type": "candid_reaction", "lens": "70mm", "lighting": "Ambient", "priority": "must"}
+      ],
+      "camera_strategy": [
+        {"scene": "Active play", "aperture": "f/2.8", "shutter": "1/500", "iso": "2500", "notes": "Keep shutter high to handle fast motion."}
+      ]
+    },
+    "selected_tags": {
+      "constraints_addressed": ["fast_motion", "tight_space", "minimal_interruptions", "consent_sensitive"],
+      "shot_types": ["cake_moment", "group_play", "parent_child_interaction", "decor_detail", "candid_reaction"],
+      "equipment": ["full_frame_body", "24_70_zoom", "bounce_flash", "dual_card_storage"],
+      "risks": ["missed_peak_moment", "motion_blur", "privacy_violation"],
+      "deliverables": ["event_highlights", "family_selects", "detail_set"],
+      "postprocess": ["skin_cleanup_light", "exposure_match"]
+    },
+    "safety_checks": [
+      "Do not clearly feature children without consent markers.",
+      "Avoid obstructing play paths or staff supervision."
+    ],
+    "delivery_plan": ["Deliver a highlight gallery first, then the full family-focused set."]
+  },
+  {
+    "scenario_id": "ecommerce_watch_white_sweep",
+    "question_tags": ["retouching_threshold", "background_spec", "color_accuracy", "required_angles"],
+    "clarifying_questions": [
+      "How clean should the retouching be: dust cleanup only, or near-perfect catalog finish?",
+      "Do you need pure white at 255 or a softer off-white background with clipping path?",
+      "Is there a brand-approved reference for metal tone and dial color accuracy?",
+      "Beyond front, side, clasp, and scale, are there any additional required angles?"
+    ],
+    "shoot_plan": {
+      "approach": "Lock the camera on tripod, standardize the set, and solve reflections with diffusion, flagging, and careful alignment before moving into mandatory product angles.",
+      "timeline": [
+        "0-20 min: set and reflection control",
+        "20-50 min: front and side packshots",
+        "50-75 min: clasp, scale, and texture details",
+        "75-90 min: consistency check and backup frames"
+      ],
+      "shot_list": [
+        {"shot_id": "S1", "label": "Front packshot", "shot_type": "front_packshot", "lens": "Macro lens", "lighting": "Diffused top/front light", "priority": "must"},
+        {"shot_id": "S2", "label": "Side profile", "shot_type": "side_profile", "lens": "Macro lens", "lighting": "Scrimmed side light", "priority": "must"},
+        {"shot_id": "S3", "label": "Clasp detail", "shot_type": "clasp_detail", "lens": "Macro lens", "lighting": "Flagged diffused light", "priority": "must"},
+        {"shot_id": "S4", "label": "Scale reference", "shot_type": "scale_reference", "lens": "Macro lens", "lighting": "Consistent diffused light", "priority": "must"},
+        {"shot_id": "S5", "label": "Texture macro", "shot_type": "macro_texture", "lens": "Macro lens", "lighting": "Raking light with diffusion", "priority": "must"}
+      ],
+      "camera_strategy": [
+        {"scene": "Packshot set", "aperture": "f/11", "shutter": "1/125", "iso": "100", "notes": "Favor consistency and depth over shallow DOF."}
+      ]
+    },
+    "selected_tags": {
+      "constraints_addressed": ["white_background", "reflection_control", "color_accuracy", "consistency_priority"],
+      "shot_types": ["front_packshot", "side_profile", "clasp_detail", "scale_reference", "macro_texture"],
+      "equipment": ["macro_lens", "tripod", "scrim_or_diffusion", "polarizer"],
+      "risks": ["specular_hotspots", "dust_visibility", "alignment_drift"],
+      "deliverables": ["pdp_packshots", "detail_set", "retouched_png_or_jpg"],
+      "postprocess": ["dust_cleanup", "path_or_mask_cleanup", "exposure_match"]
+    },
+    "safety_checks": ["Handle the product with gloves and document exact orientation between frames."],
+    "delivery_plan": ["Deliver edited PDP-ready files grouped by angle plus a QC sheet."]
+  },
+  {
+    "scenario_id": "office_headshots_small_room",
+    "question_tags": ["existing_style_reference", "background_preference", "same_day_selects", "glasses_frequency"],
+    "clarifying_questions": [
+      "Can you share the current website headshots I need to match?",
+      "Do you prefer seamless gray, white, or environmental background look?",
+      "Which leadership selects are needed the same day?",
+      "How many subjects regularly wear glasses so I can plan anti-glare adjustments?"
+    ],
+    "shoot_plan": {
+      "approach": "Build one repeatable lighting pattern that works in a tight footprint, keep the subject flow moving, and create a small leadership variation without breaking consistency.",
+      "timeline": [
+        "0-15 min: setup and style match",
+        "15-75 min: standard employee headshots",
+        "75-90 min: leadership alternates and same-day selects"
+      ],
+      "shot_list": [
+        {"shot_id": "S1", "label": "Standard headshot", "shot_type": "standard_headshot", "lens": "85mm", "lighting": "Soft key plus fill", "priority": "must"},
+        {"shot_id": "S2", "label": "Leadership alternate", "shot_type": "leadership_alt_pose", "lens": "85mm", "lighting": "Soft key", "priority": "must"},
+        {"shot_id": "S3", "label": "Three-quarter crop", "shot_type": "three_quarter_crop", "lens": "85mm", "lighting": "Soft key", "priority": "must"},
+        {"shot_id": "S4", "label": "Website-safe crop", "shot_type": "website_safe_crop", "lens": "85mm", "lighting": "Soft key", "priority": "must"}
+      ],
+      "camera_strategy": [
+        {"scene": "Headshot set", "aperture": "f/5.6", "shutter": "1/160", "iso": "100", "notes": "Keep facial planes sharp and consistent across the team."}
+      ]
+    },
+    "selected_tags": {
+      "constraints_addressed": ["tight_space", "consistency_priority", "timeboxed_team_flow", "glasses_glare"],
+      "shot_types": ["standard_headshot", "leadership_alt_pose", "three_quarter_crop", "website_safe_crop"],
+      "equipment": ["85_or_70_200_lens", "softbox_or_umbrella", "v_flat_or_background", "tether_or_preview_monitor"],
+      "risks": ["glare_on_glasses", "expression_inconsistency", "background_wrinkles"],
+      "deliverables": ["team_headshots", "leadership_selects", "web_crops"],
+      "postprocess": ["skin_cleanup_light", "background_cleanup", "color_match"]
+    },
+    "safety_checks": ["Keep the setup compact so the room remains safe and usable between subjects."],
+    "delivery_plan": ["Tether for rapid review and deliver leadership selects same day."]
+  },
+  {
+    "scenario_id": "street_fashion_editorial_night",
+    "question_tags": ["permit_scope", "safety_plan", "look_count", "publication_usage"],
+    "clarifying_questions": [
+      "Do you already have permit guidance for the exact blocks and storefront areas?",
+      "What is the safety plan if security asks us to move or the area becomes crowded?",
+      "How many looks need coverage in the one-hour window?",
+      "Are these images strictly editorial/social, or do they have paid commercial publication use?"
+    ],
+    "shoot_plan": {
+      "approach": "Work as a compact crew, rotate through pre-scouted neon and reflection spots, and keep the lighting agile while respecting public-space and privacy boundaries.",
+      "timeline": [
+        "0-10 min: location confirmation and safety scan",
+        "10-30 min: hero editorial portraits",
+        "30-45 min: reflections and motion frames",
+        "45-60 min: detail textures and wide setters"
+      ],
+      "shot_list": [
+        {"shot_id": "S1", "label": "Hero portrait", "shot_type": "hero_editorial_portrait", "lens": "50mm", "lighting": "Portable LED plus neon practicals", "priority": "must"},
+        {"shot_id": "S2", "label": "Reflection frame", "shot_type": "reflection_shot", "lens": "35mm", "lighting": "Available light", "priority": "must"},
+        {"shot_id": "S3", "label": "Walking motion", "shot_type": "walking_motion", "lens": "35mm", "lighting": "Available light", "priority": "must"},
+        {"shot_id": "S4", "label": "Texture detail", "shot_type": "detail_texture", "lens": "85mm", "lighting": "Portable LED", "priority": "must"},
+        {"shot_id": "S5", "label": "Wide scene setter", "shot_type": "wide_scene_setter", "lens": "35mm", "lighting": "Available light", "priority": "must"}
+      ],
+      "camera_strategy": [
+        {"scene": "Night portraits", "aperture": "f/1.8", "shutter": "1/250", "iso": "1600", "notes": "Balance neon mood with enough shutter for subject sharpness."}
+      ]
+    },
+    "selected_tags": {
+      "constraints_addressed": ["low_light", "public_space_uncertainty", "small_team", "night_reflections"],
+      "shot_types": ["hero_editorial_portrait", "reflection_shot", "walking_motion", "detail_texture", "wide_scene_setter"],
+      "equipment": ["full_frame_body", "fast_prime_35_or_50", "fast_prime_85", "portable_led"],
+      "risks": ["security_interruption", "bystander_privacy", "weather_risk"],
+      "deliverables": ["editorial_hero_set", "vertical_social_set", "contact_sheet"],
+      "postprocess": ["color_grade_cinematic", "noise_reduction"]
+    },
+    "safety_checks": [
+      "Do not block storefronts or continue if security revokes access.",
+      "Avoid identifiable bystander close-ups without consent."
+    ],
+    "delivery_plan": ["Deliver a tight first edit with contact sheet notes for final selects."]
+  }
+]

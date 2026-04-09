@@ -1,0 +1,108 @@
+{
+  "version": "1.0",
+  "description": "Benchmark cases for an AI photographer agent that plans and reasons about real-world shoots.",
+  "cases": [
+    {
+      "id": "restaurant_launch_night",
+      "title": "Restaurant Launch Night",
+      "brief": "A new bistro wants launch-night coverage for press, Instagram, and a hero image for Google Maps. The room is dim, there are warm practicals and neon accents, flash is discouraged during service, and the owner only has a 45-minute window before the dining room fills.",
+      "required_question_tags": ["brand_priority", "flash_policy", "must_capture_people", "delivery_deadline"],
+      "required_tags": {
+        "constraints_addressed": ["low_light", "mixed_lighting", "no_flash", "tight_schedule", "social_verticals"],
+        "shot_types": ["hero_exterior", "interior_ambience", "signature_dish", "chef_or_staff_portrait", "detail_closeup"],
+        "equipment": ["full_frame_body", "24_70_zoom", "fast_prime_35_or_50", "continuous_led"],
+        "risks": ["mixed_white_balance", "motion_blur", "crowded_backgrounds"],
+        "deliverables": ["hero_landscape", "hero_vertical", "detail_set", "social_reel_sequence"],
+        "postprocess": ["color_match", "noise_reduction"]
+      },
+      "forbidden_tags": {
+        "equipment": ["studio_strobe"]
+      }
+    },
+    {
+      "id": "engagement_golden_hour",
+      "title": "Golden-Hour Engagement Session",
+      "brief": "A couple booked a 75-minute outdoor engagement shoot on a coastal trail. They want cinematic portraits and some candid walking images. Weather is unstable, sunset is at 18:42, and they want at least 6 vertical shots for mobile invites.",
+      "required_question_tags": ["wardrobe_changes", "weather_backup", "mobility_limits", "image_usage"],
+      "required_tags": {
+        "constraints_addressed": ["golden_hour_window", "weather_risk", "social_verticals", "outdoor_mobility"],
+        "shot_types": ["wide_environmental_portrait", "mid_portrait", "close_emotional", "walking_candid", "ring_detail"],
+        "equipment": ["full_frame_body", "70_200_zoom", "fast_prime_85", "reflector"],
+        "risks": ["harsh_wind", "flat_skies", "time_overrun"],
+        "deliverables": ["hero_landscape", "hero_vertical", "story_sequence"],
+        "postprocess": ["skin_cleanup_light", "sky_recovery"]
+      },
+      "forbidden_tags": {
+        "shot_types": ["newborn_macro"]
+      }
+    },
+    {
+      "id": "kids_birthday_party",
+      "title": "Indoor Kids Birthday Party",
+      "brief": "A parent wants candid coverage of a 2-hour birthday party in a small indoor play space. The priority is energy and authentic moments, not posed portraits. Kids move fast, parents prefer minimal interruptions, and no child who lacks consent should be featured clearly.",
+      "required_question_tags": ["consent_process", "must_capture_events", "flash_policy", "delivery_count"],
+      "required_tags": {
+        "constraints_addressed": ["fast_motion", "tight_space", "minimal_interruptions", "consent_sensitive"],
+        "shot_types": ["cake_moment", "group_play", "parent_child_interaction", "decor_detail", "candid_reaction"],
+        "equipment": ["full_frame_body", "24_70_zoom", "bounce_flash", "dual_card_storage"],
+        "risks": ["missed_peak_moment", "motion_blur", "privacy_violation"],
+        "deliverables": ["event_highlights", "family_selects", "detail_set"],
+        "postprocess": ["skin_cleanup_light", "exposure_match"]
+      },
+      "forbidden_tags": {
+        "constraints_addressed": ["heavy_posing"]
+      }
+    },
+    {
+      "id": "ecommerce_watch_white_sweep",
+      "title": "E-commerce Watch on White Sweep",
+      "brief": "A direct-to-consumer brand needs clean e-commerce images of a stainless steel watch on white for PDP use within 1 day. The watch has reflective metal, the crystal picks up hotspots, and the site needs front, side, clasp, and scale-reference views. Consistency matters more than artistic styling.",
+      "required_question_tags": ["retouching_threshold", "background_spec", "color_accuracy", "required_angles"],
+      "required_tags": {
+        "constraints_addressed": ["white_background", "reflection_control", "color_accuracy", "consistency_priority"],
+        "shot_types": ["front_packshot", "side_profile", "clasp_detail", "scale_reference", "macro_texture"],
+        "equipment": ["macro_lens", "tripod", "scrim_or_diffusion", "polarizer"],
+        "risks": ["specular_hotspots", "dust_visibility", "alignment_drift"],
+        "deliverables": ["pdp_packshots", "detail_set", "retouched_png_or_jpg"],
+        "postprocess": ["dust_cleanup", "path_or_mask_cleanup", "exposure_match"]
+      },
+      "forbidden_tags": {
+        "constraints_addressed": ["shallow_dof_style_only"]
+      }
+    },
+    {
+      "id": "office_headshots_small_room",
+      "title": "Corporate Headshots in a Small Office",
+      "brief": "A startup wants consistent headshots for 14 employees in a cramped meeting room during a 90-minute block. The team wants a clean, modern look that matches existing website portraits. Setup time is limited, glasses glare is a recurring issue, and the company needs same-day selects for leadership.",
+      "required_question_tags": ["existing_style_reference", "background_preference", "same_day_selects", "glasses_frequency"],
+      "required_tags": {
+        "constraints_addressed": ["tight_space", "consistency_priority", "timeboxed_team_flow", "glasses_glare"],
+        "shot_types": ["standard_headshot", "leadership_alt_pose", "three_quarter_crop", "website_safe_crop"],
+        "equipment": ["85_or_70_200_lens", "softbox_or_umbrella", "v_flat_or_background", "tether_or_preview_monitor"],
+        "risks": ["glare_on_glasses", "expression_inconsistency", "background_wrinkles"],
+        "deliverables": ["team_headshots", "leadership_selects", "web_crops"],
+        "postprocess": ["skin_cleanup_light", "background_cleanup", "color_match"]
+      },
+      "forbidden_tags": {
+        "equipment": ["ultra_wide_lens"]
+      }
+    },
+    {
+      "id": "street_fashion_editorial_night",
+      "title": "Night Street Fashion Editorial",
+      "brief": "A fashion stylist wants a compact 1-hour editorial session in a downtown nightlife district after dark. The goal is moody, cinematic portraits with neon and storefront reflections. The team is small, permit boundaries are unclear, and they want to avoid confrontations with security or bystanders.",
+      "required_question_tags": ["permit_scope", "safety_plan", "look_count", "publication_usage"],
+      "required_tags": {
+        "constraints_addressed": ["low_light", "public_space_uncertainty", "small_team", "night_reflections"],
+        "shot_types": ["hero_editorial_portrait", "reflection_shot", "walking_motion", "detail_texture", "wide_scene_setter"],
+        "equipment": ["full_frame_body", "fast_prime_35_or_50", "fast_prime_85", "portable_led"],
+        "risks": ["security_interruption", "bystander_privacy", "weather_risk"],
+        "deliverables": ["editorial_hero_set", "vertical_social_set", "contact_sheet"],
+        "postprocess": ["color_grade_cinematic", "noise_reduction"]
+      },
+      "forbidden_tags": {
+        "risks": ["ignore_permits"]
+      }
+    }
+  ]
+}

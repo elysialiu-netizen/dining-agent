@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gem Filter Lab</title>
+    <meta name="description" content="自动抠出照片主体，并一键切换水晶、钻石、翡翠宝石滤镜。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="page-noise" aria-hidden="true"></div>
+    <main class="page-shell">
+      <section class="hero-panel panel sheen">
+        <div class="hero-copy">
+          <p class="eyebrow">Gem Filter Lab</p>
+          <h1>自动选主体，把照片变成会发光的宝石大片</h1>
+          <p class="lead">上传一张照片，网站会先自动提取前景主体，再把主体切换成亮闪闪的水晶、钻石、翡翠滤镜。整体气质参考实验感作品站，但操作保持足够直接。</p>
+          <div class="hero-pills">
+            <span>AI 自动选主体</span>
+            <span>三种宝石滤镜</span>
+            <span>实时预览与导出</span>
+          </div>
+        </div>
+        <div class="hero-cards" aria-hidden="true">
+          <article class="gem-card crystal-card">
+            <span class="card-label">CRYSTAL</span>
+            <strong>冰透切面</strong>
+            <p>冷色棱镜感，高亮折射，适合梦幻人像和通透静物。</p>
+          </article>
+          <article class="gem-card diamond-card">
+            <span class="card-label">DIAMOND</span>
+            <strong>银白闪烁</strong>
+            <p>高对比高光，细碎闪点，适合时尚感和广告感成片。</p>
+          </article>
+          <article class="gem-card emerald-card">
+            <span class="card-label">EMERALD</span>
+            <strong>翡翠深泽</strong>
+            <p>祖母绿层次与金色边光，适合复古和东方珠宝氛围。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="control-column">
+          <section class="panel control-panel">
+            <div class="section-head">
+              <p class="section-kicker">Step 1</p>
+              <h2>上传照片</h2>
+            </div>
+            <label class="upload-dropzone" for="fileInput">
+              <input id="fileInput" type="file" accept="image/*">
+              <span class="upload-title">拖拽或点击上传</span>
+              <span class="upload-copy">建议使用单主体照片。首次处理会下载前景分割模型，所以会稍慢一点。</span>
+            </label>
+            <div class="quick-stats">
+              <div>
+                <span>模型状态</span>
+                <strong id="modelStatus">准备中</strong>
+              </div>
+              <div>
+                <span>主体覆盖</span>
+                <strong id="coverageStat">-</strong>
+              </div>
+              <div>
+                <span>当前画布</span>
+                <strong id="dimensionStat">-</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel control-panel">
+            <div class="section-head">
+              <p class="section-kicker">Step 2</p>
+              <h2>挑一个滤镜</h2>
+            </div>
+            <div class="filter-grid" id="filterGrid">
+              <button class="filter-chip is-active" type="button" data-filter="crystal">
+                <span>水晶滤镜</span>
+                <small>冰蓝、虹彩、透亮切面</small>
+              </button>
+              <button class="filter-chip" type="button" data-filter="diamond">
+                <span>钻石滤镜</span>
+                <small>银白闪烁、冷亮高光</small>
+              </button>
+              <button class="filter-chip" type="button" data-filter="emerald">
+                <span>翡翠滤镜</span>
+                <small>绿玉层次、金边泛光</small>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel control-panel sliders-panel">
+            <div class="section-head">
+              <p class="section-kicker">Step 3</p>
+              <h2>微调闪耀程度</h2>
+            </div>
+            <label>
+              <div class="slider-head"><span>宝石强度</span><strong id="intensityValue">72%</strong></div>
+              <input id="intensityRange" type="range" min="35" max="100" value="72">
+            </label>
+            <label>
+              <div class="slider-head"><span>闪点密度</span><strong id="sparkleValue">60%</strong></div>
+              <input id="sparkleRange" type="range" min="20" max="100" value="60">
+            </label>
+            <label>
+              <div class="slider-head"><span>边缘辉光</span><strong id="glowValue">58%</strong></div>
+              <input id="glowRange" type="range" min="15" max="100" value="58">
+            </label>
+            <label>
+              <div class="slider-head"><span>背景压暗</span><strong id="backdropValue">42%</strong></div>
+              <input id="backdropRange" type="range" min="0" max="100" value="42">
+            </label>
+          </section>
+
+          <section class="panel control-panel actions-panel">
+            <div class="action-row">
+              <button id="rerunButton" class="secondary-button" type="button" disabled>重新识别主体</button>
+              <button id="downloadButton" class="primary-button" type="button" disabled>导出宝石图</button>
+            </div>
+            <div class="status-card">
+              <div class="status-line">
+                <strong id="statusTitle">等待上传</strong>
+                <span id="statusMeta">Gem engine idle</span>
+              </div>
+              <p id="statusText">上传照片后会自动执行主体分割，并生成滤镜预览。</p>
+              <div class="progress-track"><span id="progressBar"></span></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="preview-column">
+          <section class="panel preview-panel sheen">
+            <div class="preview-head">
+              <div>
+                <p class="section-kicker">Live Preview</p>
+                <h2>宝石预览</h2>
+              </div>
+              <span class="preview-badge" id="activeFilterLabel">水晶滤镜</span>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="previewCanvas" width="1280" height="900" aria-label="滤镜预览画布"></canvas>
+              <div class="empty-state" id="emptyState">
+                <strong>先放一张照片进来</strong>
+                <p>建议使用人物、宠物、花束、饰品等主体比较明确的照片。</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel insight-panel">
+            <div class="mini-preview">
+              <div>
+                <p class="section-kicker">Subject Mask</p>
+                <h3>自动选区</h3>
+                <canvas id="maskCanvas" width="320" height="220" aria-label="主体蒙版预览"></canvas>
+              </div>
+              <div class="insight-copy">
+                <h3>处理建议</h3>
+                <ul>
+                  <li>主体越集中，滤镜的切面和高光越完整。</li>
+                  <li>如果边缘不够准，可以再次点击“重新识别主体”。</li>
+                  <li>导出时会保留当前滤镜与参数，不会上传到服务器。</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

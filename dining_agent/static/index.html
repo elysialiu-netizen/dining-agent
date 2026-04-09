@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>今天吃什么 Agent</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Dining Decision Agent</p>
+        <h1>测试测试agent</h1>
+        <p class="hero-copy">输入几个人分别在哪、想吃什么、预算多少，网页版会直接调用高德地图做定位、搜店和路线规划；没配 key 时自动回退到演示数据。</p>
+      </section>
+
+      <section class="panel form-panel">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Step 1</p>
+            <h2>聚餐条件</h2>
+          </div>
+          <button id="add-person" class="ghost-button" type="button">+ 添加一人</button>
+        </div>
+
+        <div class="grid two-col">
+          <label>城市
+            <select id="city">
+              <option value="上海" selected>上海</option>
+              <option value="北京">北京</option>
+            </select>
+          </label>
+          <label>就餐时间
+            <input id="dining_time" value="今天 19:00">
+          </label>
+          <label>人均预算（元）
+            <input id="budget_per_person" type="number" min="30" max="500" value="120">
+          </label>
+          <label>聚餐目标
+            <select id="dining_goal">
+              <option value="朋友聚餐">朋友聚餐</option>
+              <option value="约会">约会</option>
+              <option value="家庭聚餐">家庭聚餐</option>
+              <option value="商务聚餐">商务聚餐</option>
+              <option value="团队小聚">团队小聚</option>
+            </select>
+          </label>
+          <div>
+            <p class="field-title">喜欢吃什么</p>
+            <select id="likes">
+              <option value="川菜" selected>川菜</option>
+              <option value="火锅">火锅</option>
+              <option value="烧烤">烧烤烤串</option>
+              <option value="小吃快餐">小吃快餐</option>
+              <option value="湘菜">湘菜</option>
+              <option value="粤菜">粤菜</option>
+              <option value="本帮菜">本帮菜</option>
+              <option value="江浙菜">江浙菜</option>
+              <option value="日式">日本菜</option>
+              <option value="韩餐">韩国料理</option>
+              <option value="东南亚">东南亚菜</option>
+              <option value="西餐">西餐</option>
+              <option value="烤肉">烤肉</option>
+              <option value="面食">面食</option>
+              <option value="海鲜">海鲜鱼鲜</option>
+              <option value="自助餐">自助餐</option>
+              <option value="轻食">轻食沙拉</option>
+              <option value="甜品">面包甜点</option>
+              <option value="咖啡">咖啡饮品</option>
+            </select>
+            <p class="hint choice-hint">和“聚餐目标”一样，改成单选下拉。</p>
+          </div>
+          <div>
+            <p class="field-title">不想吃什么</p>
+            <select id="dislikes">
+              <option value="">暂无</option>
+              <option value="火锅">火锅</option>
+              <option value="烧烤">烧烤烤串</option>
+              <option value="小吃快餐">小吃快餐</option>
+              <option value="川菜">川菜</option>
+              <option value="湘菜">湘菜</option>
+              <option value="粤菜">粤菜</option>
+              <option value="本帮菜">本帮菜</option>
+              <option value="江浙菜">江浙菜</option>
+              <option value="日式">日本菜</option>
+              <option value="韩餐">韩国料理</option>
+              <option value="东南亚">东南亚菜</option>
+              <option value="西餐">西餐</option>
+              <option value="烤肉">烤肉</option>
+              <option value="面食">面食</option>
+              <option value="海鲜">海鲜鱼鲜</option>
+              <option value="自助餐">自助餐</option>
+              <option value="轻食">轻食沙拉</option>
+              <option value="甜品">面包甜点</option>
+              <option value="咖啡">咖啡饮品</option>
+            </select>
+            <p class="hint choice-hint">和“聚餐目标”一样，改成单选下拉。</p>
+          </div>
+          <label class="full-width">忌口 / 硬约束
+            <input id="dietary_restrictions" value="不吃牛肉" placeholder="例如：不吃牛肉, 海鲜过敏, 素食">
+          </label>
+        </div>
+
+        <div class="people-block">
+          <div class="section-head compact">
+            <div>
+              <p class="section-kicker">Step 2</p>
+              <h2>每个人的位置</h2>
+            </div>
+            <p id="location-hint" class="hint">位置会跟随城市联动。</p>
+          </div>
+          <div id="people-list" class="people-list"></div>
+        </div>
+      </section>
+
+      <section class="panel action-panel">
+        <button id="run-agent" class="primary-button" type="button">生成聚餐方案</button>
+      </section>
+
+      <section id="result" class="result-grid"></section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
