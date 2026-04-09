@@ -10,7 +10,7 @@
     <main class="page-shell">
       <section class="hero-card">
         <p class="eyebrow">Dining Decision Agent</p>
-        <h1>测试测试agent</h1>
+        <h1>吃什么agent</h1>
         <p class="hero-copy">输入几个人分别在哪、想吃什么、预算多少，网页版会直接调用高德地图做定位、搜店和路线规划；没配 key 时自动回退到演示数据。</p>
       </section>
 
@@ -20,7 +20,6 @@
             <p class="section-kicker">Step 1</p>
             <h2>聚餐条件</h2>
           </div>
-          <button id="add-person" class="ghost-button" type="button">+ 添加一人</button>
         </div>
 
         <div class="grid two-col">
@@ -107,6 +106,9 @@
               <p class="section-kicker">Step 2</p>
               <h2>每个人的位置</h2>
             </div>
+            <button id="add-person" class="ghost-button" type="button">+ 添加一人</button>
+          </div>
+          <div class="section-head compact">
             <p id="location-hint" class="hint">位置会跟随城市联动。</p>
           </div>
           <div id="people-list" class="people-list"></div>
