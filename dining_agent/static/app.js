@@ -28,6 +28,34 @@ const LOCATION_LIBRARY = {
     { name: '五道口', keywords: ['五道口', '清华', '北大'] },
     { name: '西单', keywords: ['西单', '金融街'] },
   ],
+  杭州: [
+    { name: '西湖', keywords: ['西湖', '湖滨', '断桥'] },
+    { name: '钱江新城', keywords: ['钱江新城', '市民中心', '江干'] },
+    { name: '滨江区政府', keywords: ['滨江', '区政府', '互联网'] },
+    { name: '龙翔桥', keywords: ['龙翔桥', '湖滨银泰'] },
+    { name: '武林广场', keywords: ['武林广场', '武林', '拱墅'] },
+    { name: '黄龙体育中心', keywords: ['黄龙', '黄龙体育中心', '西溪'] },
+    { name: '文三路', keywords: ['文三路', '教工路', '数码港'] },
+    { name: '未来科技城', keywords: ['未来科技城', '余杭', '阿里巴巴'] },
+    { name: '钱江世纪城', keywords: ['钱江世纪城', '奥体', '萧山'] },
+    { name: '下沙大学城', keywords: ['下沙', '大学城', '钱塘'] },
+    { name: '湘湖', keywords: ['湘湖', '萧山'] },
+    { name: '杭州东站', keywords: ['东站', '杭州东站', '火车东站'] },
+  ],
+  昆明: [
+    { name: '南屏街', keywords: ['南屏街', '顺城', '五华'] },
+    { name: '翠湖', keywords: ['翠湖', '云南大学', '五华'] },
+    { name: '昆明老街', keywords: ['老街', '昆明老街', '正义坊'] },
+    { name: '滇池路', keywords: ['滇池路', '滇池', '西山'] },
+    { name: '双桥夜市', keywords: ['双桥', '夜市', '官渡'] },
+    { name: '世纪城', keywords: ['世纪城', '官渡', '彩云北路'] },
+    { name: '呈贡大学城', keywords: ['呈贡', '大学城', '联大街'] },
+    { name: '南亚风情第壹城', keywords: ['南亚', '风情第壹城', '西山'] },
+    { name: '同德广场', keywords: ['同德', '广场', '盘龙'] },
+    { name: '昆明站', keywords: ['昆明站', '火车站', '北京路'] },
+    { name: '昆明南站', keywords: ['昆明南站', '高铁站', '呈贡'] },
+    { name: '海埂大坝', keywords: ['海埂', '大坝', '西山'] },
+  ],
 };
 
 function escapeHtml(value) {
@@ -52,6 +80,18 @@ function getDefaultPeople(city = getCurrentCity()) {
     return [
       { name: 'A', location: '国贸', transport_preference: 'subway', max_travel_minutes: 35 },
       { name: 'B', location: '中关村', transport_preference: 'taxi', max_travel_minutes: 30 },
+    ];
+  }
+  if (city === '杭州') {
+    return [
+      { name: 'A', location: '西湖', transport_preference: 'subway', max_travel_minutes: 35 },
+      { name: 'B', location: '钱江新城', transport_preference: 'taxi', max_travel_minutes: 30 },
+    ];
+  }
+  if (city === '昆明') {
+    return [
+      { name: 'A', location: '南屏街', transport_preference: 'subway', max_travel_minutes: 35 },
+      { name: 'B', location: '翠湖', transport_preference: 'taxi', max_travel_minutes: 30 },
     ];
   }
   return [
